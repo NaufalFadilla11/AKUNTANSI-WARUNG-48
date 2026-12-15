@@ -15,7 +15,7 @@ JWT_SECRET = os.environ.get('AKUNTANSI_JWT_SECRET', 'rahasia-jwt-akuntansi')
 CLIENT_ID = os.environ.get('CLIENT_ID', 'kasir-app')
 CLIENT_SECRET = os.environ.get('CLIENT_SECRET', 'rahasia-kasir')
 PROD = os.environ.get('APP_ENV') == 'production'                      # mode hosting
-HOST = os.environ.get('HOST', '127.0.0.1')                            # di hosting isi 0.0.0.0
+HOST = os.environ.get('HOST', '0.0.0.0')                            # di hosting isi 0.0.0.0
 UI_USER = os.environ.get('AKUNTANSI_USER', 'akuntan')                 # login untuk membuka halaman akuntansi
 UI_PASSWORD = os.environ.get('AKUNTANSI_PASSWORD', '' if PROD else 'akuntan123')
 if PROD:   # di hosting wajib memakai rahasia sendiri, bukan nilai contoh
@@ -319,11 +319,10 @@ def galat(e):
 
 
 if __name__ == '__main__':
-    print(f'Sistem Akuntansi (Python/Flask) berjalan di http://localhost:{PORT}')
+    print(f'Sistem Akuntansi (Python/Flask) berjalan di http://{HOST}:{PORT}')
     try:
-        from waitress import serve                      # server siap production (Windows dan Linux)
-        # di belakang proxy hosting, header X-Forwarded-For harus diteruskan agar IP asli pengunjung terbaca
+        from waitress import serve
         lewat_proxy = {'clear_untrusted_proxy_headers': False} if (PROD or os.environ.get('TRUST_PROXY')) else {}
         serve(app, host=HOST, port=PORT, threads=8, **lewat_proxy)
     except ImportError:
-        app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))    # cadangan: server pengembangan Flask
+        app.run(host=HOST, port=PORT)
