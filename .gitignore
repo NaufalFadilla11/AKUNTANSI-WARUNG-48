@@ -1,0 +1,5 @@
+.env
+*.db
+akuntansi
+data/
+__pycache__/
