@@ -326,4 +326,4 @@ if __name__ == '__main__':
         lewat_proxy = {'clear_untrusted_proxy_headers': False} if (PROD or os.environ.get('TRUST_PROXY')) else {}
         serve(app, host=HOST, port=PORT, threads=8, **lewat_proxy)
     except ImportError:
-        app.run(host=HOST, port=PORT, threaded=True)    # cadangan: server pengembangan Flask
+        app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))    # cadangan: server pengembangan Flask
